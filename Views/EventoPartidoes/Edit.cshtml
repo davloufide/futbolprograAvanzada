@@ -1,0 +1,49 @@
+﻿@model proyectoFutbol.Models.EventoPartido
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>EventoPartido</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdEventoPartido" />
+            <div class="form-group">
+                <label asp-for="IdPartido" class="control-label"></label>
+                <select asp-for="IdPartido" class="form-control" asp-items="ViewBag.IdPartido"></select>
+                <span asp-validation-for="IdPartido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdJugador" class="control-label"></label>
+                <select asp-for="IdJugador" class="form-control" asp-items="ViewBag.IdJugador"></select>
+                <span asp-validation-for="IdJugador" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Minuto" class="control-label"></label>
+                <input asp-for="Minuto" class="form-control" />
+                <span asp-validation-for="Minuto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoEvento" class="control-label"></label>
+                <input asp-for="TipoEvento" class="form-control" />
+                <span asp-validation-for="TipoEvento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
